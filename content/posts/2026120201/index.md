@@ -99,6 +99,6 @@ image: "og.jpg"
 
 [過去の記事は、こちら（しおいり通信のトップページ）からお読みいただけます。](https://shioiri.theletter.jp/)
 
-塩入友広<br>
-TEL 090-3558-5540<br>
+塩入友広
+TEL 090-3558-5540
 [https://shioiri.jp](https://shioiri.jp/)
