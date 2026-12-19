@@ -876,6 +876,11 @@ figure.wide img {
   border-bottom: 1px solid #e5e5e5;
 }
 
+/* 本文の下の人物写真とスローガン（Front Matter で portrait: true のページ）。見た目はメニューの .site-portrait と同じ */
+.landing-portrait {
+  margin: 40px 0 50px;
+}
+
 .landing-footer {
   margin-top: 50px;
   padding-top: 15px;

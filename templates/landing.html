@@ -30,14 +30,23 @@
 {{ page.body_html | safe }}
         </div>
       </article>
+{% if page.portrait %}
+      {# 人物写真とスローガン：メニュー（base.html）と同じもの。写真はプロフィールへリンクする #}
+      <div class="site-portrait landing-portrait">
+        <a href="../profile.html"><img src="../assets/images/portrait.jpg" width="223" height="800" alt="塩入友広"></a>
+        <p class="site-slogan">{{ site.slogan }}</p>
+      </div>
+{% endif %}
     </main>
 
+{% if page.footer %}
     <footer class="landing-footer">
 {% if site.contact %}
       <p>連絡先：<a href="mailto:{{ site.contact }}">{{ site.contact }}</a></p>
 {% endif %}
       <p><a href="../index.html">{{ site.author }}のホームページへ</a></p>
     </footer>
+{% endif %}
   </div>
 </body>
 </html>

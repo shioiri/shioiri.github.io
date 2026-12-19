@@ -123,7 +123,7 @@ PAGE_NAME_PATTERN = re.compile(r'[a-z][a-z0-9-]*')
 POST_KEYS = {'title', 'caption', 'date', 'time', 'timezone', 'updated', 'categories', 'tags', 'hidden', 'image'}
 PAGE_KEYS = {'title', 'caption', 'order', 'hidden', 'menu', 'head_title', 'description', 'image',
              'latest_category'}
-LANDING_KEYS = {'title', 'caption', 'hidden'}
+LANDING_KEYS = {'title', 'caption', 'hidden', 'portrait', 'footer'}
 
 # ランディングページのフォルダ名：英小文字・数字・ハイフン。例 26（公開 URL は …/26/）
 LANDING_NAME_PATTERN = re.compile(r'[a-z0-9][a-z0-9-]*')
@@ -669,6 +669,14 @@ def load_landing_pages(site, env):
             og_image = absolute_url(env['base_url'] + f'{name}/', first_image)
         else:
             og_image = None
+        # portrait: true のページは、本文の下に人物写真とスローガン（メニューと同じもの）を表示する
+        portrait = meta.get('portrait', False)
+        if not isinstance(portrait, bool):
+            fail(f'{rel(source_path)}: portrait には true か false を書いてください')
+        # footer: false のページは、下部の連絡先とホームページへのリンクを表示しない
+        footer = meta.get('footer', True)
+        if not isinstance(footer, bool):
+            fail(f'{rel(source_path)}: footer には true か false を書いてください')
         caption = meta.get('caption', '')
         landing_pages.append({
             'name': name,
@@ -676,6 +684,8 @@ def load_landing_pages(site, env):
             'path': f'{name}/',
             'title': meta['title'],
             'caption': caption,
+            'portrait': portrait,
+            'footer': footer,
             'body_html': body_html,
             'description': make_description(caption, body_html, site['description_length']),
             'og_image': og_image,
